@@ -1,0 +1,28 @@
+{
+  "name": "Delivery Fleet Allocation Engine",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "20" }
+  },
+
+  "postCreateCommand": "cd backend && pip install -r requirements.txt --prefer-binary && cd ../frontend && npm install",
+
+  "forwardPorts": [8000, 3000],
+
+  "portsAttributes": {
+    "8000": { "label": "FastAPI Backend", "onAutoForward": "silent" },
+    "3000": { "label": "React Frontend",  "onAutoForward": "openBrowser" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  }
+}
